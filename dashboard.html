@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الطلبات — White Jasmine (نسخة تجريبية)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2E8D8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F8F2E7'/%3E%3Cpath d='M16 7c3 0 5 2 5 4.5S19 16 16 16s-5-2-5-4.5S13 7 16 7z' fill='none' stroke='%23171310' stroke-width='1.4'/%3E%3Cpath d='M16 16v9' stroke='%23A81E3B' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@300;400;700;800&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-paper:#F8F2E7; --bg-paper-alt:#F2E8D8;
+    --ink:#171310; --ink-soft:#4A423B; --ink-muted:#756A5F;
+    --rose:#A81E3B; --rose-dark:#87162E; --kraft:#A9763D;
+    --border:rgba(23,19,16,.14); --border-strong:rgba(23,19,16,.28);
+    --shadow-paper:0 12px 32px rgba(23,19,16,.08);
+    --font-display:'Amiri',Georgia,serif; --font-body:'Almarai',system-ui,sans-serif; --font-logo:'Parisienne',cursive;
+    --container:1180px; --radius:2px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg-paper-alt);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.3}
+  p{margin:0 0 1em}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,36px)}
+
+  .demo-bar{background:var(--ink);color:#F3E9DA;font-size:12px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 40px 8px 12px;text-align:center;position:relative}
+  .demo-bar .tag{background:var(--rose);color:#fff;font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+  .demo-bar button{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#F3E9DA;font-size:17px;opacity:.7;cursor:pointer}
+
+  .top{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand svg{width:34px;height:34px}
+  .brand-latin{font-family:var(--font-logo);font-size:24px;line-height:1}
+  .brand-sub{display:block;font-size:9px;letter-spacing:.3em;color:var(--ink-muted);font-weight:700;margin-top:2px}
+  .spacer{margin-inline:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;border:1px solid var(--border-strong);padding:10px 18px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;background:transparent;color:var(--ink);transition:all .2s}
+  .btn:hover{background:var(--ink);color:var(--bg-paper);border-color:var(--ink)}
+
+  .head{padding:clamp(22px,4vw,36px) 0 6px}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);font-weight:700}
+  .head h1{font-size:clamp(26px,3.6vw,38px);margin:8px 0 4px}
+  .head p{color:var(--ink-muted);font-size:13px;max-width:70ch}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+  .kpi{background:var(--bg-paper);border:1px solid var(--border);padding:16px 18px}
+  .kpi span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);font-weight:700}
+  .kpi b{display:block;font-family:var(--font-display);font-size:30px;line-height:1.2;margin-top:4px}
+  .kpi small{font-size:11px;color:var(--ink-muted)}
+
+  .panel{background:var(--bg-paper);border:1px solid var(--border);margin-bottom:16px}
+  .panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--border)}
+  .panel-head h2{font-size:18px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--border);background:transparent;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:700;font-family:inherit;color:var(--ink-soft);cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg-paper)}
+  .search{border:1px solid var(--border);border-radius:99px;padding:8px 14px;font-family:inherit;font-size:12.5px;background:#fff;min-width:170px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:start;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);font-weight:700;padding:11px 14px;border-bottom:1px solid var(--border);background:rgba(242,232,216,.55);white-space:nowrap}
+  td{padding:12px 14px;border-bottom:1px solid rgba(23,19,16,.07);vertical-align:middle}
+  tbody tr{cursor:pointer;transition:background .15s}
+  tbody tr:hover{background:rgba(242,232,216,.55)}
+  .who b{display:block;font-weight:700}
+  .who span{font-size:11px;color:var(--ink-muted)}
+  .money{font-variant-numeric:tabular-nums;font-weight:700}
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .st-new{background:#FBE7E7;color:#9C1B2E}
+  .st-prep{background:#F7EEDC;color:#8A6320}
+  .st-ready{background:#E4EFE7;color:#22694A}
+  .st-done{background:#EAE7E3;color:#5B534C}
+
+  .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+  .ws-mini{list-style:none;padding:0;margin:0}
+  .ws-mini li{display:flex;gap:10px;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(23,19,16,.07);flex-wrap:wrap}
+  .ws-mini li:last-child{border-bottom:0}
+  .ws-mini b{font-size:13.5px}
+  .ws-mini span{font-size:11px;color:var(--ink-muted)}
+  .ws-mini .seats{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+  .note{padding:16px 18px;font-size:13px;color:var(--ink-soft);line-height:1.95}
+  .note p{margin-bottom:.8em}
+
+  .drawer{position:fixed;inset-block:0;inset-inline-start:0;width:min(400px,92vw);background:var(--bg-paper);border-inline-end:1px solid var(--border);box-shadow:var(--shadow-paper);padding:22px;overflow:auto;z-index:80;transform:translateX(102%);transition:transform .3s}
+  .drawer.open{transform:none}
+  .drawer h3{font-size:21px;margin-bottom:2px}
+  .drawer .meta{font-size:11.5px;color:var(--ink-muted)}
+  .drawer dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:16px 0;font-size:13px}
+  .drawer dt{color:var(--ink-muted)}
+  .drawer dd{margin:0;font-weight:600}
+  .drawer ul{list-style:none;padding:0;margin:0 0 16px;border-top:1px dashed var(--border)}
+  .drawer ul li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--border);font-size:13px}
+  .drawer .close{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:transparent;font-size:17px;cursor:pointer}
+
+  .foot{padding:20px 0 40px;font-size:11.5px;color:var(--ink-muted)}
+
+  @media (max-width:980px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .grid2{grid-template-columns:1fr}
+    .panel{overflow-x:auto}
+    table{min-width:640px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar">
+  <span class="tag">عينة</span>
+  <span>لوحة تجريبية — البيانات كلها <b>وهمية</b>، ومفيش أي طلب أو دفع حقيقي.</span>
+  <button type="button" id="demoClose" aria-label="إغلاق الشريط">×</button>
+</div>
+
+<div class="container">
+  <div class="top">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="18" r="9.4" stroke="#171310" stroke-width="1.3"/>
+        <path d="M24 12.4c2.9 0 5 1.9 5 4.2 0 2.3-2.1 4-5 4s-5-1.7-5-4c0-2.3 2.1-4.2 5-4.2z" stroke="#171310" stroke-width="1"/>
+        <path d="M24 27.4V40M24 33.4c-3 0-4.9-1.7-5.4-3.6M24 36.2c3 0 4.9-1.7 5.4-3.6" stroke="#A81E3B" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-latin">White Jasmine</span><span class="brand-sub">Boutique de Fleurs</span></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="btn" href="index.html">رجوع للموقع</a>
+  </div>
+
+  <div class="head">
+    <span class="eyebrow">لوحة الطلبات</span>
+    <h1>الطلبات والحجوزات</h1>
+    <p>شكل اللوحة اللي المحل هيشوف فيها الطلبات الجاية من الموقع والواتساب. النسخة دي تجريبية وبتشتغل على بيانات وهمية، مفيش فيها تسجيل دخول ولا حفظ.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span>طلبات النهاردة</span><b class="num" id="kpiToday">0</b><small>آخر تحديث دلوقتي</small></div>
+    <div class="kpi"><span>مستنية تأكيد</span><b class="num" id="kpiNew">0</b><small>محتاجة رد على واتساب</small></div>
+    <div class="kpi"><span>جاهزة للتسليم</span><b class="num" id="kpiReady">0</b><small>اتنسّقت وفي انتظار المندوب</small></div>
+    <div class="kpi"><span>إجمالي الطلبات</span><b class="num" id="kpiTotal">0</b><small>جنيه مصري</small></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>الطلبات</h2>
+      <div class="filters" id="dashFilters" role="group" aria-label="فلترة الطلبات">
+        <button class="chip" data-status="all" aria-pressed="true">الكل</button>
+        <button class="chip" data-status="new" aria-pressed="false">جديد</button>
+        <button class="chip" data-status="prep" aria-pressed="false">تحت التنفيذ</button>
+        <button class="chip" data-status="ready" aria-pressed="false">جاهز</button>
+        <button class="chip" data-status="done" aria-pressed="false">اتسلّم</button>
+      </div>
+      <span class="spacer"></span>
+      <input class="search" id="dashSearch" type="search" placeholder="دوّر باسم أو رقم طلب">
+    </div>
+    <table>
+      <thead>
+        <tr><th>الطلب</th><th>العميل</th><th>التنسيقة</th><th>المناسبة</th><th>الميعاد</th><th>الإجمالي</th><th>الحالة</th></tr>
+      </thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="panel-head"><h2>حجوزات الورش</h2><span class="spacer"></span><span class="status st-prep">3 ورش قادمة</span></div>
+      <ul class="ws-mini" id="wsMini"></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>ملاحظات</h2></div>
+      <div class="note">
+        <p>اللوحة دي بتوضّح شكل الإدارة، مش نظام شغال بجد: مفيش قاعدة بيانات ولا تسجيل دخول، والبيانات بترجع زي ما هي لو عملت تحديث للصفحة.</p>
+        <p>في النسخة الحقيقية: الطلب يدخل أوتوماتيك من الموقع أو واتساب، وتقدر تغيّر حالته وتطبع بون التسليم.</p>
+        <p>البيانات هنا وهمية بالكامل — أسماء وأرقام مش حقيقية.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">عينة تصميم لـ White Jasmine — Boutique de Fleurs · <a href="index.html" style="border-bottom:1px solid var(--border-strong)">الموقع</a></p>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" type="button" id="drawerClose" aria-label="إغلاق">×</button>
+  <h3 id="dTitle">طلب</h3>
+  <p class="meta" id="dMeta"></p>
+  <dl id="dFacts"></dl>
+  <h4 style="font-size:14px;margin:14px 0 4px">التفاصيل</h4>
+  <ul id="dItems"></ul>
+  <p style="font-size:11.5px;color:var(--ink-muted)">عرض تجريبي للبيانات — مفيش أي إجراء بيتم على طلب حقيقي.</p>
+</div>
+
+<script>
+(function () {
+  var STATUS = {
+    new:   { label: 'جديد', cls: 'st-new' },
+    prep:  { label: 'تحت التنفيذ', cls: 'st-prep' },
+    ready: { label: 'جاهز للتسليم', cls: 'st-ready' },
+    done:  { label: 'اتسلّم', cls: 'st-done' }
+  };
+
+  var orders = [
+    { id: 'WJ-1042', name: 'منة ع.', phone: '0100 ••• 41', items: [['بوكيه الورد الأحمر', 450], ['كارت مكتوب', 60]], occ: 'عيد ميلاد', when: 'النهاردة 6 م', area: 'سموحة', status: 'new', pay: 'فودافون كاش' },
+    { id: 'WJ-1041', name: 'أحمد س.', phone: '0111 ••• 08', items: [['بوكس الشوكولاتة والورد', 650]], occ: 'تهنئة', when: 'النهاردة 8 م', area: 'سابا باشا', status: 'prep', pay: 'إنستاباي' },
+    { id: 'WJ-1040', name: 'سارة م.', phone: '0122 ••• 76', items: [['سلة خوص', 750]], occ: 'شكر', when: 'بكرة 12 ظ', area: 'جليم', status: 'ready', pay: 'إنستاباي' },
+    { id: 'WJ-1039', name: 'نور هـ.', phone: '0109 ••• 33', items: [['بوكيه كرافت أبيض', 380], ['بوكس شوكولاتة', 180]], occ: 'خطوبة', when: 'بكرة 5 م', area: 'الرمل', status: 'prep', pay: 'كاش' },
+    { id: 'WJ-1038', name: 'كريم ف.', phone: '0155 ••• 19', items: [['باقة العروسة', 1200]], occ: 'فرح', when: 'السبت 4 م', area: 'الإسكندرية', status: 'new', pay: 'إنستاباي' },
+    { id: 'WJ-1037', name: 'هبة ر.', phone: '0106 ••• 55', items: [['كريزانثيم بينك', 520]], occ: 'عيد ميلاد', when: 'النهاردة 2 م', area: 'زيزينيا', status: 'done', pay: 'فودافون كاش' },
+    { id: 'WJ-1036', name: 'مصطفى ع.', phone: '0128 ••• 91', items: [['بيوني ماجنتا', 690], ['كارت مكتوب', 60]], occ: 'تهنئة', when: 'امبارح 7 م', area: 'المعادي', status: 'done', pay: 'إنستاباي' },
+    { id: 'WJ-1035', name: 'داليا ك.', phone: '0114 ••• 27', items: [['تغليف جرائد', 350]], occ: 'من غير مناسبة', when: 'امبارح 5 م', area: 'سيدي جابر', status: 'done', pay: 'كاش' },
+    { id: 'WJ-1034', name: 'يوسف ط.', phone: '0101 ••• 64', items: [['عصفور الجنة', 475], ['فازة زجاج', 90]], occ: 'شكر', when: 'امبارح 1 ظ', area: 'العجمي', status: 'done', pay: 'فودافون كاش' }
+  ];
+
+  var workshops = [
+    { name: 'Sketch & Bloom — الإسكندرية', when: 'الخميس · 6 م', booked: 8, cap: 12 },
+    { name: 'تنسيق زهور للمبتدئين', when: 'السبت · 5 م', booked: 11, cap: 12 },
+    { name: 'ورشة الأطفال (11+)', when: 'الجمعة · 11 ص', booked: 5, cap: 10 }
+  ];
+
+  function money(n) { return n.toLocaleString('en-US'); }
+  function total(o) { return o.items.reduce(function (s, i) { return s + i[1]; }, 0); }
+  var filter = 'all', query = '';
+
+  function render() {
+    var rows = orders.filter(function (o) {
+      var okS = filter === 'all' || o.status === filter;
+      var q = query.trim().toLowerCase();
+      var okQ = !q || o.name.toLowerCase().indexOf(q) > -1 || o.id.toLowerCase().indexOf(q) > -1 || o.area.indexOf(q) > -1;
+      return okS && okQ;
+    });
+
+    document.getElementById('ordersBody').innerHTML = rows.map(function (o) {
+      var st = STATUS[o.status];
+      return '<tr data-id="' + o.id + '">' +
+        '<td class="money">' + o.id + '</td>' +
+        '<td class="who"><b>' + o.name + '</b><span class="num">' + o.phone + '</span></td>' +
+        '<td>' + o.items.map(function (i) { return i[0]; }).join(' + ') + '</td>' +
+        '<td>' + o.occ + '</td>' +
+        '<td>' + o.when + '</td>' +
+        '<td class="money">' + money(total(o)) + '</td>' +
+        '<td><span class="status ' + st.cls + '">' + st.label + '</span></td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--ink-muted)">مفيش طلبات بالفلتر ده</td></tr>';
+
+    document.getElementById('kpiToday').textContent = orders.filter(function (o) { return o.when.indexOf('النهاردة') === 0; }).length;
+    document.getElementById('kpiNew').textContent = orders.filter(function (o) { return o.status === 'new'; }).length;
+    document.getElementById('kpiReady').textContent = orders.filter(function (o) { return o.status === 'ready'; }).length;
+    document.getElementById('kpiTotal').textContent = money(orders.reduce(function (s, o) { return s + total(o); }, 0));
+  }
+
+  document.querySelectorAll('#dashFilters .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('#dashFilters .chip').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      filter = chip.getAttribute('data-status');
+      render();
+    });
+  });
+
+  document.getElementById('dashSearch').addEventListener('input', function (e) { query = e.target.value; render(); });
+
+  var drawer = document.getElementById('drawer');
+  document.getElementById('ordersBody').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr[data-id]');
+    if (!tr) return;
+    var o = orders.filter(function (x) { return x.id === tr.getAttribute('data-id'); })[0];
+    if (!o) return;
+    document.getElementById('dTitle').textContent = o.id + ' — ' + o.name;
+    document.getElementById('dMeta').textContent = o.when + ' · ' + o.area + ' · ' + STATUS[o.status].label;
+    document.getElementById('dFacts').innerHTML =
+      '<dt>الموبايل</dt><dd class="num">' + o.phone + '</dd>' +
+      '<dt>المناسبة</dt><dd>' + o.occ + '</dd>' +
+      '<dt>الدفع</dt><dd>' + o.pay + '</dd>' +
+      '<dt>الإجمالي</dt><dd class="num">' + money(total(o)) + ' ج.م</dd>';
+    document.getElementById('dItems').innerHTML = o.items.map(function (i) {
+      return '<li><span>' + i[0] + '</span><span class="num">' + money(i[1]) + '</span></li>';
+    }).join('');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+  });
+  document.getElementById('drawerClose').addEventListener('click', function () {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+  });
+
+  document.getElementById('wsMini').innerHTML = workshops.map(function (w) {
+    var free = w.cap - w.booked;
+    return '<li><div><b>' + w.name + '</b><br><span>' + w.when + '</span></div>' +
+      '<span class="seats">' + w.booked + '/' + w.cap + '</span>' +
+      '<span class="status ' + (free <= 2 ? 'st-prep' : 'st-ready') + '">' + (free <= 2 ? 'آخر ' + free + ' مقاعد' : 'متاح') + '</span></li>';
+  }).join('');
+
+  var demoClose = document.getElementById('demoClose');
+  if (demoClose) demoClose.addEventListener('click', function () { document.getElementById('demoBar').style.display = 'none'; });
+
+  render();
+})();
+</script>
+</body>
+</html>
